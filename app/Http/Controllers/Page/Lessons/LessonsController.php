@@ -54,6 +54,8 @@ class LessonsController extends SiteController
 
         // dd( $this->data );
 
+        // dd( $this->data[ 'languageActiveList' ] );
+
 
 
         return view( 'lessons', $this->data );

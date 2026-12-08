@@ -7,7 +7,14 @@
         <span class = 'SL_dom'>.ru</span>
     </a>
     <a href = {{ $links[ 'home' ][ 'route' ] }} class = {{ $links[ 'home' ][ 'isActive' ]? 'isActive': '' }} >Главная</a>
-    <a href = {{ $links[ 'lessons' ][ 'route' ] }} class = {{ $links[ 'lessons' ][ 'isActive' ]? 'isActive': '' }} >Уроки</a>
+
+    @if( count( $languageActiveList ) > 1 )
+        <a href = {{ $links[ 'lessons' ][ 'route' ] }} class = {{ $links[ 'lessons' ][ 'isActive' ]? 'isActive': '' }} >Уроки</a>
+    @else
+        @if( isset( $languageActiveList[ 0 ] ) )
+        <a href = {{ $allLessonsList[ $languageActiveList[ 0 ] ][ 'oneLanguageRoute' ] }} class = {{ $links[ 'lessons' ][ 'isActive' ]? 'isActive': '' }} >Уроки</a>
+        @endif
+    @endif
 
 </div>
 <div id = 'mySuccess'></div>

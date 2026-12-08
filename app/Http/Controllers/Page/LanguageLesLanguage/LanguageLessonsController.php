@@ -60,6 +60,8 @@ class LanguageLessonsController extends SiteController
         $this->data[ 'keyName' ] =             $allLessonsList[ $keyName ][ 'keyName' ];
         $this->data[ 'languageIcon' ] =        $allLessonsList[ $keyName ][ 'languageIcon' ];
 
+        $this->data[ 'allLessonsList' ] = $allLessonsList;
+
         $this->data[ 'lessonsList' ] = $lessonsList;
 
         $userSuccessList = $this->GetUserSuccessList();
@@ -67,7 +69,7 @@ class LanguageLessonsController extends SiteController
 
 
 
-
+// dd( $this->data );
 
 
 

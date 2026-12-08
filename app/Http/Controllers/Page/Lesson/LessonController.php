@@ -19,6 +19,7 @@ use App\Http\Controllers\Traits\GetOneLessonPageDataTrait;
 use App\Http\Controllers\Traits\GetWordsByLessonIdTrait;
 use App\Http\Controllers\Page\Admin\Traits\GetAppDataTrait;
 use App\Http\Controllers\Traits\GetUserSuccessListTrait;
+use App\Http\Controllers\Traits\GetAllLessonsForViewTrait;
 
 // use Storage;
 
@@ -33,6 +34,7 @@ class LessonController extends SiteController
     use GetWordsByLessonIdTrait;
     use GetAppDataTrait;
     use GetUserSuccessListTrait;
+    use GetAllLessonsForViewTrait;
 
     public function __construct(){
         parent::__construct();
@@ -76,11 +78,13 @@ class LessonController extends SiteController
         $userSuccessList = $this->GetUserSuccessList();
         $this->data[ 'userSuccessList_json' ] = json_encode( $userSuccessList, JSON_UNESCAPED_UNICODE );
 
+        $this->data[ 'allLessonsList' ] = $this->GetAllLessonsForView();
+
         $this->data[ 'textBeforeButtonStart' ] = $appData[ 'textBeforeButtonStart' ];
 
 
 
-
+// dd( $this->data );
 
 
 

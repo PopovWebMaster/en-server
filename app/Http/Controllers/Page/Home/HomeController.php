@@ -89,6 +89,10 @@ class HomeController extends SiteController
         $userSuccessList = $this->GetUserSuccessList();
         $this->data[ 'userSuccessList_json' ] = json_encode( $userSuccessList, JSON_UNESCAPED_UNICODE );
 
+        // dd( $this->data );
+
+        // dd( $this->data[ 'allLessonsList'][ $this->data[ 'languageActiveList' ][ 0 ] ][ 'oneLanguageRoute' ] );
+
 
 
 

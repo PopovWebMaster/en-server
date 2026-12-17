@@ -6,21 +6,24 @@ use Storage;
 
 use App\Http\Controllers\ValidateTraits\ValidateLanguageKeyNameTrait;
 use App\Http\Controllers\ValidateTraits\ValidateLessonIdTrait;
-use App\Http\Controllers\Page\Admin\Traits\GetWordListTrait;
+// use App\Http\Controllers\Page\Admin\Traits\GetWordListTrait;
 use App\Http\Controllers\ValidateTraits\ValidateWordIdTrait;
 use App\Http\Controllers\ValidateTraits\ValidateAudioFileNameTrait;
 use App\Http\Controllers\Traits\GetAudioFilePuthTrait;
 use App\Http\Controllers\Page\Admin\Traits\GetAudioCollectionByWordIdTrait;
 
+use App\Http\Controllers\Page\Admin\Traits\GetOneWordTrait;
+
 trait RemoveAudioFileTrait{
 
     use ValidateLanguageKeyNameTrait;
     use ValidateLessonIdTrait;
-    use GetWordListTrait;
+    // use GetWordListTrait;
     use ValidateWordIdTrait;
     use ValidateAudioFileNameTrait;
     use GetAudioFilePuthTrait;
     use GetAudioCollectionByWordIdTrait;
+    use GetOneWordTrait;
 
     public function RemoveAudioFile( $request ){
         /*
@@ -61,7 +64,14 @@ trait RemoveAudioFileTrait{
                             $audioModel->delete();
                         };
 
-                        $result[ 'wordList' ] = $this->GetWordList( $keyName, $lessonId, true  );
+                        // $result[ 'wordList' ] = $this->GetWordList( $keyName, $lessonId, true  );
+
+                        $result[ 'oneWord' ] = $this->GetOneWord([
+                            'wordId' =>     $foreignWordId,
+                            'keyName' =>    $keyName,
+                            'lessonId' =>   $lessonId,
+                        ]);
+                        
                         $result[ 'ok' ] = true;
 
                     }else{
